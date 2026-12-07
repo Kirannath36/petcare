@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Delete {{ pet.name }} | Pet Care{% endblock %}
+
+{% block content %}
+<h1 class="h2">Delete {{ pet.name }}?</h1>
+<p>This will also delete appointments for this pet.</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Confirm delete</button>
+  <a class="btn btn-outline-secondary" href="{% url 'pet_list' %}">Cancel</a>
+</form>
+{% endblock %}

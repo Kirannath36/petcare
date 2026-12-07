@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{% if appointment %}Edit appointment{% else %}Book appointment{% endif %} | Pet Care{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <h1 class="h2 mb-3">{% if appointment %}Edit appointment{% else %}Book an appointment{% endif %}</h1>
+    {% if not has_pets %}
+      <div class="alert alert-info">Add a pet before booking an appointment.</div>
+      <a class="btn btn-primary" href="{% url 'pet_create' %}">Add a pet</a>
+    {% else %}
+      <form method="post" class="card card-body">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary" type="submit">{% if appointment %}Save changes{% else %}Book appointment{% endif %}</button>
+          <a class="btn btn-outline-secondary" href="{% url 'appointment_list' %}">Cancel</a>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

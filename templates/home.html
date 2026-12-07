@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Pet Care{% endblock %}
+
+{% block content %}
+<div class="p-4 p-md-5 bg-light rounded-3">
+  <h1 class="display-6">Care for every member of your family.</h1>
+  <p class="lead">Keep your pet details and veterinary appointments organized in one place.</p>
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary me-2" href="{% url 'pet_list' %}">Manage pets</a>
+    <a class="btn btn-outline-primary" href="{% url 'appointment_list' %}">View appointments</a>
+  {% else %}
+    <a class="btn btn-primary me-2" href="{% url 'register' %}">Create account</a>
+    <a class="btn btn-outline-primary" href="{% url 'login' %}">Log in</a>
+  {% endif %}
+</div>
+{% endblock %}

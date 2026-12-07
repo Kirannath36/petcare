@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Cancel appointment | Pet Care{% endblock %}
+
+{% block content %}
+<h1 class="h2">Cancel this appointment?</h1>
+<p>{{ appointment.get_service_display }} for {{ appointment.pet.name }} on {{ appointment.appointment_date|date:"M j, Y, g:i a" }}.</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Confirm cancellation</button>
+  <a class="btn btn-outline-secondary" href="{% url 'appointment_list' %}">Keep appointment</a>
+</form>
+{% endblock %}
